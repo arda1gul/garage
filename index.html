@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoVault — Arda's Garage</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #070709;
+            --bg2: #0d0d12;
+            --bg3: #13131a;
+            --surface: #1a1a24;
+            --surface2: #22222e;
+            --border: #2e2e3e;
+            --border2: #3a3a50;
+            --accent: #00e5ff;
+            --accent2: #0066ff;
+            --accent3: #7b2fff;
+            --red: #ff2d55;
+            --gold: #ffd60a;
+            --text: #eeeef5;
+            --muted: #5a5a78;
+            --muted2: #8888a8;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--accent2), var(--accent3))
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            height: 64px;
+            background: rgba(7, 7, 9, .85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 229, 255, .07)
+        }
+
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+            opacity: .35
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+
+        .logo-hex {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .65rem;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif
+        }
+
+        .nav-logo span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: .2rem
+        }
+
+        .nav-a {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted2);
+            text-decoration: none;
+            padding: .4rem 1rem;
+            border: 1px solid transparent;
+            transition: all .2s
+        }
+
+        .nav-a:hover {
+            color: var(--accent);
+            border-color: rgba(0, 229, 255, .2)
+        }
+
+        .nav-r {
+            display: flex;
+            align-items: center;
+            gap: .8rem
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--muted2);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: .95rem;
+            transition: all .2s
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .btn-add-nav {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: .5rem 1.3rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+            transition: opacity .2s, transform .15s;
+            overflow: hidden;
+            position: relative
+        }
+
+        .btn-add-nav::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .15), transparent);
+            transform: translateX(-100%);
+            transition: transform .4s
+        }
+
+        .btn-add-nav:hover::after {
+            transform: translateX(100%)
+        }
+
+        .btn-add-nav:hover {
+            opacity: .9;
+            transform: scale(1.03)
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0, 102, 255, .09) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(123, 47, 255, .07) 0%, transparent 55%), linear-gradient(180deg, var(--bg) 0%, #0a0a12 100%)
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(0, 229, 255, .022) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, .022) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform: perspective(600px) rotateX(20deg) scale(1.5);
+            transform-origin: center bottom;
+            opacity: .5
+        }
+
+        .hero-scan {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 229, 255, .01) 2px, rgba(0, 229, 255, .01) 4px)
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 0 4rem 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%
+        }
+
+        .hero-eyebrow {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            margin-bottom: 1.2rem;
+            opacity: 0;
+            animation: fadeUp .6s .15s both
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent))
+        }
+
+        .hero-h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3rem, 6vw, 6rem);
+            line-height: .9;
+            letter-spacing: -1px;
+            color: var(--text);
+            opacity: 0;
+            animation: fadeUp .7s .3s both
+        }
+
+        .hero-h1 .grad {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block
+        }
+
+        .hero-desc {
+            margin-top: 1.8rem;
+            max-width: 400px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--muted2);
+            opacity: 0;
+            animation: fadeUp .7s .45s both
+        }
+
+        .hero-btns {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp .7s .6s both
+        }
+
+        .btn-p {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: .85rem 2rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+            transition: all .2s
+        }
+
+        .btn-p:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 102, 255, .35)
+        }
+
+        .btn-g {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: .85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: .85rem 2rem;
+            background: transparent;
+            color: var(--muted2);
+            border: 1px solid var(--border2);
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .btn-g:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0, 229, 255, .04)
+        }
+
+        /* HERO RIGHT PANEL */
+        .hero-panel {
+            background: rgba(19, 19, 26, .85);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp .8s .7s both
+        }
+
+        .hero-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3))
+        }
+
+        .panel-ttl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .62rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 1.5rem
+        }
+
+        .stats-g {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            margin-bottom: 1.5rem
+        }
+
+        .s-box {
+            background: var(--bg2);
+            padding: 1.2rem 1rem;
+            text-align: center
+        }
+
+        .s-n {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .s-l {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: .2rem
+        }
+
+        .rec-ttl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: .8rem
+        }
+
+        .rec-list {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem
+        }
+
+        .rec-item {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            padding: .6rem .8rem;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: border-color .2s
+        }
+
+        .rec-item:hover {
+            border-color: rgba(0, 229, 255, .3)
+        }
+
+        .rec-th {
+            width: 44px;
+            height: 32px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--surface)
+        }
+
+        .rec-ph {
+            width: 44px;
+            height: 32px;
+            flex-shrink: 0;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .rec-nm {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--text)
+        }
+
+        .rec-yr {
+            font-size: .7rem;
+            color: var(--muted);
+            margin-left: auto;
+            flex-shrink: 0
+        }
+
+        /* SECTION */
+        .section {
+            padding: 6rem 4rem;
+            position: relative;
+            z-index: 1
+        }
+
+        .sec-eye {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: .5rem
+        }
+
+        .sec-ttl {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            color: var(--text);
+            letter-spacing: 1px;
+            margin-bottom: 3rem
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem
+        }
+
+        .search-w {
+            position: relative;
+            flex: 1;
+            min-width: 220px
+        }
+
+        .search-w input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            padding: .72rem 1rem .72rem 2.7rem;
+            outline: none;
+            transition: border-color .2s
+        }
+
+        .search-w input:focus {
+            border-color: rgba(0, 229, 255, .5);
+            background: var(--bg3)
+        }
+
+        .search-w input::placeholder {
+            color: var(--muted)
+        }
+
+        .search-ico {
+            position: absolute;
+            left: .9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: .9rem;
+            pointer-events: none
+        }
+
+        .sel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .8rem;
+            letter-spacing: 1px;
+            padding: .72rem 1rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color .2s
+        }
+
+        .sel:focus {
+            border-color: rgba(0, 229, 255, .4)
+        }
+
+        .sel option {
+            background: var(--bg2)
+        }
+
+        .view-tog {
+            display: flex;
+            gap: 2px
+        }
+
+        .vbtn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted2);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: .9rem;
+            transition: all .2s
+        }
+
+        .vbtn.on,
+        .vbtn:hover {
+            background: var(--bg3);
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        /* CHIPS */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-bottom: 2.5rem
+        }
+
+        .chip {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: .4rem 1rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted2);
+            cursor: pointer;
+            transition: all .2s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .chip::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent));
+            transform: scaleX(0);
+            transition: transform .2s
+        }
+
+        .chip.on::after,
+        .chip:hover::after {
+            transform: scaleX(1)
+        }
+
+        .chip.on {
+            border-color: rgba(0, 229, 255, .4);
+            color: var(--accent);
+            background: rgba(0, 229, 255, .05)
+        }
+
+        .chip:hover {
+            color: var(--text);
+            border-color: var(--border2)
+        }
+
+        /* GRID */
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1px
+        }
+
+        #grid.lv {
+            grid-template-columns: 1fr;
+            gap: 1px
+        }
+
+        /* CARD */
+        .card {
+            background: var(--surface);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .3s, box-shadow .3s;
+            animation: cIn .4s both
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(0, 229, 255, .04), transparent 60%);
+            opacity: 0;
+            transition: opacity .3s
+        }
+
+        .card:hover::before {
+            opacity: 1
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 229, 255, .15)
+        }
+
+        .lv .card {
+            display: flex
+        }
+
+        .img-w {
+            width: 100%;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0
+        }
+
+        .lv .img-w {
+            width: 200px;
+            height: 130px;
+            aspect-ratio: unset
+        }
+
+        .img-w img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s, filter .3s;
+            filter: brightness(.88) contrast(1.1)
+        }
+
+        .card:hover .img-w img {
+            transform: scale(1.07);
+            filter: brightness(1) contrast(1.1) saturate(1.1)
+        }
+
+        .img-ph {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg2), var(--surface2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--border)
+        }
+
+        .cbadge {
+            position: absolute;
+            top: .7rem;
+            left: .7rem;
+            z-index: 2;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .58rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: .28rem .65rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            color: #fff
+        }
+
+        .cfuel {
+            position: absolute;
+            top: .7rem;
+            right: 2.6rem;
+            z-index: 2;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .55rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: .22rem .55rem;
+            background: rgba(7, 7, 9, .85);
+            border: 1px solid var(--border2);
+            color: var(--muted2);
+            backdrop-filter: blur(6px)
+        }
+
+        .cfav {
+            position: absolute;
+            top: .6rem;
+            right: .6rem;
+            z-index: 2;
+            background: rgba(7, 7, 9, .75);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: .95rem;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all .2s
+        }
+
+        .cfav:hover {
+            color: var(--red);
+            border-color: var(--red);
+            transform: scale(1.15)
+        }
+
+        .cfav.on {
+            color: var(--red);
+            border-color: rgba(255, 45, 85, .4)
+        }
+
+        .cphoto {
+            position: absolute;
+            bottom: .6rem;
+            right: .6rem;
+            z-index: 2;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .58rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: .18rem .5rem;
+            background: rgba(0, 0, 0, .7);
+            color: var(--muted2);
+            backdrop-filter: blur(4px)
+        }
+
+        .cinfo {
+            padding: 1.2rem 1.4rem 1.5rem;
+            position: relative;
+            flex: 1
+        }
+
+        .cinfo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent3))
+        }
+
+        .cmake {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .58rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: .2rem
+        }
+
+        .cmodel {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: .8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .cspecs {
+            display: flex;
+            gap: .9rem;
+            flex-wrap: wrap
+        }
+
+        .cs {
+            font-size: .72rem;
+            color: var(--muted2);
+            display: flex;
+            align-items: center;
+            gap: .3rem
+        }
+
+        .cs strong {
+            color: var(--text);
+            font-weight: 500
+        }
+
+        .cstars {
+            margin-top: .7rem;
+            font-size: .85rem;
+            color: var(--gold);
+            letter-spacing: 1px
+        }
+
+        /* EMPTY */
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 8rem 2rem;
+            color: var(--muted)
+        }
+
+        .empty-ico {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            opacity: .2;
+            animation: float 3s ease-in-out infinite
+        }
+
+        .empty h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: var(--text);
+            margin-bottom: .5rem
+        }
+
+        /* COMPARE BAR */
+        #cmpbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 700;
+            background: rgba(13, 13, 18, .96);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 229, 255, .2);
+            padding: 1rem 2.5rem;
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap
+        }
+
+        #cmpbar.show {
+            display: flex
+        }
+
+        .cmpbar-lbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--accent)
+        }
+
+        .cmp-slots {
+            display: flex;
+            gap: .7rem;
+            flex: 1;
+            flex-wrap: wrap
+        }
+
+        .cmp-slot {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: .45rem .8rem;
+            font-size: .78rem;
+            color: var(--muted2);
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            min-width: 130px
+        }
+
+        .cmp-slot .rx {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: .8rem
+        }
+
+        .btn-cmpgo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: .55rem 1.4rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: opacity .2s
+        }
+
+        .btn-cmpgo:hover {
+            opacity: .85
+        }
+
+        .btn-cmpcl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: .55rem 1.1rem;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            cursor: pointer
+        }
+
+        /* OVERLAY */
+        .ov {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(0, 0, 0, .92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s
+        }
+
+        .ov.open {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .modal {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            max-width: 860px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(24px) scale(.98);
+            transition: transform .3s
+        }
+
+        .ov.open .modal {
+            transform: none
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3))
+        }
+
+        .mclose {
+            position: sticky;
+            top: 0;
+            float: right;
+            z-index: 10;
+            margin: 1rem 1rem 0 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted2);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .2s;
+            font-size: 1rem
+        }
+
+        .mclose:hover {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red)
+        }
+
+        .mimg {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block
+        }
+
+        .mimg-ph {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--border)
+        }
+
+        .mgallery {
+            display: flex;
+            gap: 4px;
+            padding: 6px;
+            background: var(--bg3);
+            overflow-x: auto
+        }
+
+        .mgallery::-webkit-scrollbar {
+            height: 2px
+        }
+
+        .gthumb {
+            width: 70px;
+            height: 48px;
+            object-fit: cover;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+            transition: border-color .2s
+        }
+
+        .gthumb:hover,
+        .gthumb.act {
+            border-color: var(--accent)
+        }
+
+        .mbody {
+            padding: 2.5rem;
+            clear: both
+        }
+
+        .mmake {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .62rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--accent)
+        }
+
+        .mmodel {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 1.8rem;
+            letter-spacing: 1px
+        }
+
+        .specs-g {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            margin-bottom: 2rem
+        }
+
+        .sbox {
+            background: var(--bg3);
+            padding: 1.1rem
+        }
+
+        .slbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .58rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: .3rem
+        }
+
+        .sval {
+            font-family: 'Orbitron', sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .mnotes {
+            font-size: .9rem;
+            color: var(--muted2);
+            line-height: 1.75;
+            border-left: 3px solid var(--accent2);
+            padding: 1rem 1.2rem;
+            background: var(--bg3);
+            margin-bottom: 1.5rem
+        }
+
+        .rrow {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: 1.5rem
+        }
+
+        .sbtn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--border2);
+            transition: color .15s, transform .15s;
+            line-height: 1
+        }
+
+        .sbtn:hover,
+        .sbtn.on {
+            color: var(--gold)
+        }
+
+        .sbtn:hover {
+            transform: scale(1.2)
+        }
+
+        .rlbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted)
+        }
+
+        .macts {
+            display: flex;
+            gap: .7rem;
+            flex-wrap: wrap
+        }
+
+        /* FORM */
+        .flbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted);
+            display: block;
+            margin-bottom: .4rem
+        }
+
+        .finp {
+            width: 100%;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            padding: .7rem .9rem;
+            outline: none;
+            transition: border-color .2s;
+            resize: vertical
+        }
+
+        .finp:focus {
+            border-color: rgba(0, 229, 255, .5);
+            background: var(--surface)
+        }
+
+        .finp::placeholder {
+            color: var(--muted)
+        }
+
+        .finp option {
+            background: var(--bg2)
+        }
+
+        .fg {
+            margin-bottom: 1.1rem
+        }
+
+        .trow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-top: .6rem
+        }
+
+        .twrap {
+            position: relative
+        }
+
+        .timg {
+            width: 76px;
+            height: 54px;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: border-color .2s
+        }
+
+        .timg.sel {
+            border-color: var(--accent)
+        }
+
+        .tdel {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--red);
+            border: none;
+            color: #fff;
+            font-size: .55rem;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%
+        }
+
+        /* COMPARE MODAL */
+        .cmpg {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1px;
+            background: var(--border)
+        }
+
+        .cmpc {
+            background: var(--bg3);
+            padding: 1.5rem
+        }
+
+        .cmph {
+            font-family: 'Orbitron', sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: .2rem
+        }
+
+        .cmps {
+            font-size: .72rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem
+        }
+
+        .cmprow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .5rem 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .cmprow:last-child {
+            border-bottom: none
+        }
+
+        .crll {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted)
+        }
+
+        .crvl {
+            font-family: 'Orbitron', sans-serif;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .crvl.best {
+            color: var(--accent)
+        }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(2rem);
+            z-index: 9999;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: .7rem 1.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .85rem;
+            letter-spacing: 1px;
+            color: var(--text);
+            opacity: 0;
+            pointer-events: none;
+            transition: all .3s;
+            white-space: nowrap
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        /* LIGHT */
+        body.light {
+            --bg: #f0f0f5;
+            --bg2: #e8e8f0;
+            --bg3: #dedee8;
+            --surface: #d8d8e5;
+            --surface2: #cecede;
+            --border: #c4c4d8;
+            --border2: #b0b0c8;
+            --text: #0a0a14;
+            --muted: #8888a0;
+            --muted2: #5a5a78
+        }
+
+        body.light nav {
+            background: rgba(240, 240, 245, .9)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 2.5rem 4rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent2), var(--accent), var(--accent3), transparent);
+            opacity: .3
+        }
+
+        .f-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--muted)
+        }
+
+        .f-logo span {
+            color: var(--accent)
+        }
+
+        .f-credit {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: .3rem
+        }
+
+        .f-by {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted)
+        }
+
+        .f-by b {
+            color: var(--accent)
+        }
+
+        .f-lnk {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .72rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--accent2);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            transition: color .2s
+        }
+
+        .f-lnk:hover {
+            color: var(--accent)
+        }
+
+        .f-lnk::before {
+            content: '↗';
+            font-size: .8rem
+        }
+
+        /* ANIMS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes cIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                padding: 0 1.5rem 4rem
+            }
+
+            .hero-panel {
+                display: none
+            }
+
+            .section {
+                padding: 4rem 1.5rem
+            }
+
+            footer {
+                padding: 2rem 1.5rem
+            }
+
+            .mbody {
+                padding: 1.5rem
+            }
+
+            nav {
+                padding: 0 1.2rem
+            }
+
+            .nav-links {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cur"></div>
+    <div id="curR"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a class="nav-logo" href="#">
+            <div class="logo-hex">AV</div>
+            Auto<span>Vault</span>
+        </a>
+        <div class="nav-links">
+            <a href="#garage" class="nav-a">Garage</a>
+            <a href="#garage" class="nav-a"
+                onclick="setChip(null,'favs');setTimeout(()=>document.getElementById('garage').scrollIntoView({behavior:'smooth'}),10)">Favorieten</a>
+        </div>
+        <div class="nav-r">
+            <button class="icon-btn" id="tbtn" title="Thema wisselen" onclick="toggleTheme()">☾</button>
+            <button class="btn-add-nav" onclick="openAdd()">＋ Toevoegen</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-scan"></div>
+        <div class="hero-inner">
+            <div>
+                <div class="hero-eyebrow">Persoonlijke collectie</div>
+                <h1 class="hero-h1">Arda's<br /><span class="grad">Garage</span></h1>
+                <p class="hero-desc">Jouw ultieme digitale showroom. Sla auto's op, vergelijk specs, beoordeel
+                    favorieten — volledig offline en privé.</p>
+                <div class="hero-btns">
+                    <button class="btn-p"
+                        onclick="document.getElementById('garage').scrollIntoView({behavior:'smooth'})">Bekijk
+                        collectie</button>
+                    <button class="btn-g" onclick="openAdd()">Auto toevoegen</button>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="panel-ttl">Garage overzicht</div>
+                <div class="stats-g">
+                    <div class="s-box">
+                        <div class="s-n" id="st">0</div>
+                        <div class="s-l">Auto's</div>
+                    </div>
+                    <div class="s-box">
+                        <div class="s-n" id="sf">0</div>
+                        <div class="s-l">Favorieten</div>
+                    </div>
+                    <div class="s-box">
+                        <div class="s-n" id="sm">0</div>
+                        <div class="s-l">Merken</div>
+                    </div>
+                </div>
+                <div class="rec-ttl">Recentst toegevoegd</div>
+                <div class="rec-list" id="recl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GARAGE -->
+    <section class="section" id="garage">
+        <div class="sec-eye">Collectie</div>
+        <h2 class="sec-ttl">Mijn Garage</h2>
+
+        <div class="toolbar">
+            <div class="search-w">
+                <span class="search-ico">🔍</span>
+                <input id="srch" class="finp" style="padding-left:2.5rem" placeholder="Zoek merk of model…"
+                    oninput="render()" />
+            </div>
+            <select id="srt" class="sel" onchange="render()">
+                <option value="added">Nieuwst</option>
+                <option value="az">A – Z</option>
+                <option value="yd">Jaar ↓</option>
+                <option value="ya">Jaar ↑</option>
+                <option value="pk">Vermogen ↓</option>
+                <option value="rt">Beoordeling</option>
+            </select>
+            <div class="view-tog">
+                <button class="vbtn on" id="vg" title="Raster" onclick="setView('g')">⊞</button>
+                <button class="vbtn" id="vl" title="Lijst" onclick="setView('l')">☰</button>
+            </div>
+        </div>
+
+        <div class="chips" id="chips">
+            <button class="chip on" data-f="all" onclick="setChip(this,'all')">Alle</button>
+            <button class="chip" data-f="favs" onclick="setChip(this,'favs')">❤ Favorieten</button>
+            <button class="chip" data-f="cmp" onclick="setChip(this,'cmp')">⚖ Vergelijken</button>
+        </div>
+
+        <div id="grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="f-logo">Auto<span>Vault</span></div>
+        <div class="f-credit">
+            <div class="f-by">Made by <b>Arda</b></div>
+            <a class="f-lnk" href="https://arda1gul.github.io/" target="_blank" rel="noopener">arda1gul.github.io</a>
+        </div>
+    </footer>
+
+    <div id="toast"></div>
+
+    <!-- COMPARE BAR -->
+    <div id="cmpbar">
+        <span class="cmpbar-lbl">Vergelijken</span>
+        <div class="cmp-slots" id="cmpslots"></div>
+        <button class="btn-cmpgo" onclick="openCmpM()">Vergelijk nu</button>
+        <button class="btn-cmpcl" onclick="clearCmp()">Wis alles</button>
+    </div>
+
+    <!-- VIEW MODAL -->
+    <div class="ov" id="vm" onclick="if(event.target===this)closeVM()">
+        <div class="modal" style="max-width:900px">
+            <button class="mclose" onclick="closeVM()">✕</button>
+            <div id="vmimg"></div>
+            <div class="mbody">
+                <div class="mmake" id="vmmake"></div>
+                <div class="mmodel" id="vmmodel"></div>
+                <div class="rrow">
+                    <span class="rlbl">Beoordeling&nbsp;</span>
+                    <button class="sbtn" data-s="1" onclick="setRating(1)">★</button>
+                    <button class="sbtn" data-s="2" onclick="setRating(2)">★</button>
+                    <button class="sbtn" data-s="3" onclick="setRating(3)">★</button>
+                    <button class="sbtn" data-s="4" onclick="setRating(4)">★</button>
+                    <button class="sbtn" data-s="5" onclick="setRating(5)">★</button>
+                </div>
+                <div class="specs-g" id="vmspecs"></div>
+                <div class="mnotes" id="vmnotes" style="display:none"></div>
+                <div class="macts">
+                    <button class="btn-p" onclick="editVM()">✏ Bewerken</button>
+                    <button class="btn-g" id="vmfav" onclick="toggleFavVM()">♡ Favoriet</button>
+                    <button class="btn-g" id="vmcmp" onclick="addCmpVM()">⚖ Vergelijken</button>
+                    <button class="btn-g" style="color:var(--red);border-color:rgba(255,45,85,.3)" onclick="delVM()">🗑
+                        Verwijderen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD/EDIT MODAL -->
+    <div class="ov" id="am" onclick="if(event.target===this)closeAM()">
+        <div class="modal">
+            <button class="mclose" onclick="closeAM()">✕</button>
+            <div class="mbody" style="margin-top:2rem">
+                <div class="mmake" id="am-lbl">Nieuwe auto</div>
+                <div class="mmodel" style="font-size:1.5rem;margin-bottom:1.5rem" id="am-ttl">Toevoegen</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+                    <div class="fg"><label class="flbl">Merk *</label><input id="fmake" class="finp"
+                            placeholder="bijv. Porsche" /></div>
+                    <div class="fg"><label class="flbl">Model *</label><input id="fmodel" class="finp"
+                            placeholder="bijv. 911 GT3 RS" /></div>
+                    <div class="fg"><label class="flbl">Bouwjaar</label><input id="fyear" class="finp" type="number"
+                            placeholder="2024" min="1900" max="2099" /></div>
+                    <div class="fg"><label class="flbl">Vermogen (pk)</label><input id="fpk" class="finp" type="number"
+                            placeholder="525" /></div>
+                    <div class="fg"><label class="flbl">0–100 km/u (sec)</label><input id="fspeed" class="finp"
+                            type="number" step="0.1" placeholder="3.2" /></div>
+                    <div class="fg"><label class="flbl">Topsnelheid (km/u)</label><input id="ftop" class="finp"
+                            type="number" placeholder="296" /></div>
+                    <div class="fg"><label class="flbl">Kleur</label><input id="fcolor" class="finp"
+                            placeholder="bijv. Guards Red" /></div>
+                    <div class="fg"><label class="flbl">Brandstof</label>
+                        <select id="ffuel" class="finp">
+                            <option value="">— kies —</option>
+                            <option>Benzine</option>
+                            <option>Diesel</option>
+                            <option>Elektrisch</option>
+                            <option>Hybride</option>
+                            <option>Waterstof</option>
+                            <option>LPG</option>
+                        </select>
+                    </div>
+                    <div class="fg"><label class="flbl">Prijs (€)</label><input id="fprice" class="finp" type="number"
+                            placeholder="250000" /></div>
+                    <div class="fg"><label class="flbl">Aandrijving</label>
+                        <select id="fdrive" class="finp">
+                            <option value="">— kies —</option>
+                            <option>RWD</option>
+                            <option>AWD</option>
+                            <option>FWD</option>
+                            <option>4WD</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fg"><label class="flbl">Foto's (meerdere mogelijk)</label>
+                    <input id="fphotos" class="finp" type="file" accept="image/*" multiple onchange="loadPh(event)" />
+                    <div class="trow" id="trow"></div>
+                </div>
+                <div class="fg"><label class="flbl">Notities</label><textarea id="fnotes" class="finp" rows="3"
+                        placeholder="Persoonlijke notities…"></textarea></div>
+                <div style="display:flex;gap:.8rem;margin-top:.5rem;flex-wrap:wrap">
+                    <button class="btn-p" onclick="saveAM()">Opslaan</button>
+                    <button class="btn-g" onclick="closeAM()">Annuleren</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARE MODAL -->
+    <div class="ov" id="cmpM" onclick="if(event.target===this)closeCmpM()">
+        <div class="modal" style="max-width:960px">
+            <button class="mclose" onclick="closeCmpM()">✕</button>
+            <div class="mbody" style="margin-top:2rem">
+                <div class="mmake">Vergelijking</div>
+                <div class="mmodel" style="font-size:1.5rem;margin-bottom:1.5rem">Specs overzicht</div>
+                <div class="cmpg" id="cmpcon"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cars = JSON.parse(localStorage.getItem('av2_cars') || '[]');
+        let fil = 'all', vm_mode = 'g', eid = null, vid = null, pph = [], spi = 0, cmp = [];
+
+        function save() { localStorage.setItem('av2_cars', JSON.stringify(cars)) }
+
+        // THEME
+        let lt = localStorage.getItem('av2_lt') === '1';
+        if (lt) { document.body.classList.add('light'); document.getElementById('tbtn').textContent = '☀' }
+        function toggleTheme() { lt = !lt; document.body.classList.toggle('light', lt); document.getElementById('tbtn').textContent = lt ? '☀' : '☾'; localStorage.setItem('av2_lt', lt ? '1' : '0') }
+
+        // TOAST
+        function toast(m, d = 2400) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), d) }
+
+        // STATS
+        function upStats() {
+            document.getElementById('st').textContent = cars.length;
+            document.getElementById('sf').textContent = cars.filter(c => c.fav).length;
+            document.getElementById('sm').textContent = new Set(cars.map(c => c.make.trim().toLowerCase())).size || 0;
+            const rl = document.getElementById('recl');
+            const rec = [...cars].sort((a, b) => b.id - a.id).slice(0, 3);
+            if (!rec.length) { rl.innerHTML = '<div style="font-size:.8rem;color:var(--muted);padding:.5rem 0">Nog geen auto\'s</div>'; return }
+            rl.innerHTML = rec.map(c => `<div class="rec-item" onclick="openVM(${c.id})">
+    ${c.photos && c.photos.length ? `<img class="rec-th" src="${c.photos[0]}" alt=""/>` : `<div class="rec-ph">🚗</div>`}
+    <div><div class="rec-nm">${e(c.make)} ${e(c.model)}</div><div style="font-size:.7rem;color:var(--muted)">${c.pk ? c.pk + ' pk' : ''}</div></div>
+    ${c.year ? `<div class="rec-yr">${c.year}</div>` : ''}
+  </div>`).join('')
+        }
+
+        // CHIPS
+        function buildChips() {
+            const r = document.getElementById('chips');
+            while (r.children.length > 3) r.removeChild(r.lastChild);
+            [...new Set(cars.map(c => c.make.trim()).filter(Boolean))].sort().forEach(m => {
+                const b = document.createElement('button');
+                b.className = 'chip'; b.dataset.f = m.toLowerCase(); b.textContent = m;
+                b.onclick = function () { setChip(this, m.toLowerCase()) };
+                r.appendChild(b)
+            })
+        }
+
+        function setChip(el, val) {
+            fil = val;
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+            if (el) el.classList.add('on');
+            else { const t = document.querySelector(`[data-f="${val}"]`); if (t) t.classList.add('on') }
+            if (val === 'cmp') { document.getElementById('cmpbar').classList.add('show'); toast('Klik ⚖ op een kaart om toe te voegen') }
+            else if (!cmp.length) document.getElementById('cmpbar').classList.remove('show');
+            render()
+        }
+
+        function setView(v) { vm_mode = v; document.getElementById('vg').classList.toggle('on', v === 'g'); document.getElementById('vl').classList.toggle('on', v === 'l'); document.getElementById('grid').classList.toggle('lv', v === 'l'); render() }
+
+        // FILTER+SORT
+        function getFil() {
+            let l = [...cars];
+            const q = document.getElementById('srch').value.trim().toLowerCase();
+            if (q) l = l.filter(c => (c.make + ' ' + c.model).toLowerCase().includes(q));
+            if (fil === 'favs') l = l.filter(c => c.fav);
+            else if (fil !== 'all' && fil !== 'cmp') l = l.filter(c => c.make.toLowerCase().trim() === fil);
+            const s = document.getElementById('srt').value;
+            if (s === 'az') l.sort((a, b) => (a.make + a.model).localeCompare(b.make + b.model));
+            else if (s === 'yd') l.sort((a, b) => (b.year || 0) - (a.year || 0));
+            else if (s === 'ya') l.sort((a, b) => (a.year || 0) - (b.year || 0));
+            else if (s === 'pk') l.sort((a, b) => (b.pk || 0) - (a.pk || 0));
+            else if (s === 'rt') l.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            else l.sort((a, b) => b.id - a.id);
+            return l
+        }
+
+        // RENDER
+        function render() {
+            buildChips(); upStats();
+            const g = document.getElementById('grid'), l = getFil();
+            if (!l.length) { g.innerHTML = `<div class="empty"><div class="empty-ico">🏎</div><h3>Geen auto's gevonden</h3><p style="margin-top:.5rem;font-size:.9rem">Voeg je eerste auto toe!</p></div>`; return }
+            g.innerHTML = l.map((c, i) => {
+                const isc = cmp.includes(c.id);
+                return `<div class="card" style="animation-delay:${i * .04}s" onclick="openVM(${c.id})">
+      <div class="img-w">
+        ${c.photos && c.photos.length ? `<img src="${c.photos[0]}" alt="${e(c.make)}" loading="lazy"/>` : `<div class="img-ph">🚗</div>`}
+        ${c.year ? `<div class="cbadge">${c.year}</div>` : ''}
+        ${c.fuel ? `<div class="cfuel">${e(c.fuel)}</div>` : ''}
+        <button class="cfav ${c.fav ? 'on' : ''}" onclick="event.stopPropagation();togFav(${c.id})">${c.fav ? '♥' : '♡'}</button>
+        ${c.photos && c.photos.length > 1 ? `<div class="cphoto">📷 ${c.photos.length}</div>` : ''}
+      </div>
+      <div class="cinfo">
+        <div class="cmake">${e(c.make)}</div>
+        <div class="cmodel">${e(c.model)}</div>
+        <div class="cspecs">
+          ${c.pk ? `<div class="cs">⚡<strong>${c.pk} pk</strong></div>` : ''}
+          ${c.speed ? `<div class="cs">⏱<strong>${c.speed}s</strong></div>` : ''}
+          ${c.topspeed ? `<div class="cs">🏁<strong>${c.topspeed}</strong></div>` : ''}
+          ${c.drive ? `<div class="cs">⚙<strong>${e(c.drive)}</strong></div>` : ''}
+        </div>
+        ${c.rating ? `<div class="cstars">${'★'.repeat(c.rating)}${'☆'.repeat(5 - c.rating)}</div>` : ''}
+        ${fil === 'cmp' ? `<div style="margin-top:.8rem"><button onclick="event.stopPropagation();togCmp(${c.id})" class="${isc ? 'btn-p' : 'btn-g'}" style="font-size:.68rem;padding:.38rem .85rem;letter-spacing:1px">${isc ? '✓ Toegevoegd' : '⚖ Vergelijken'}</button></div>` : ''}
+      </div>
+    </div>`}).join('')
+        }
+
+        // FAV
+        function togFav(id) { const c = cars.find(x => x.id === id); if (!c) return; c.fav = !c.fav; save(); render(); toast(c.fav ? '❤ Favoriet toegevoegd' : 'Verwijderd uit favorieten') }
+        function toggleFavVM() { if (vid === null) return; togFav(vid); const c = cars.find(x => x.id === vid), b = document.getElementById('vmfav'); b.textContent = c.fav ? '♥ Favoriet' : '♡ Favoriet'; b.style.color = c.fav ? 'var(--red)' : '' }
+
+        // RATING
+        function setRating(n) { if (vid === null) return; const c = cars.find(x => x.id === vid); if (!c) return; c.rating = n; save(); document.querySelectorAll('.sbtn').forEach(b => b.classList.toggle('on', +b.dataset.s <= n)); render(); toast('Beoordeling opgeslagen') }
+
+        // VIEW MODAL
+        function openVM(id) {
+            const c = cars.find(x => x.id === id); if (!c) return; vid = id;
+            const w = document.getElementById('vmimg');
+            if (c.photos && c.photos.length) {
+                w.innerHTML = `<img class="mimg" id="vmmi" src="${c.photos[0]}" alt=""/>
+    ${c.photos.length > 1 ? `<div class="mgallery">${c.photos.map((p, i) => `<img src="${p}" class="gthumb ${i === 0 ? 'act' : ''}" onclick="document.getElementById('vmmi').src=this.src;document.querySelectorAll('.gthumb').forEach(t=>t.classList.remove('act'));this.classList.add('act')">`).join('')}</div>` : ''}`
+            } else { w.innerHTML = `<div class="mimg-ph">🚗</div>` }
+            document.getElementById('vmmake').textContent = c.make;
+            document.getElementById('vmmodel').textContent = c.model;
+            const r = c.rating || 0; document.querySelectorAll('.sbtn').forEach(b => b.classList.toggle('on', +b.dataset.s <= r));
+            const sp = [['Bouwjaar', c.year], ['Vermogen', c.pk ? c.pk + ' pk' : null], ['0–100', c.speed ? c.speed + 's' : null], ['Topsnelheid', c.topspeed ? c.topspeed + ' km/u' : null], ['Brandstof', c.fuel], ['Aandrijving', c.drive], ['Kleur', c.color], ['Prijs', c.price ? '€' + Number(c.price).toLocaleString('nl-NL') : null]].filter(([, v]) => v != null);
+            document.getElementById('vmspecs').innerHTML = sp.map(([l, v]) => `<div class="sbox"><div class="slbl">${l}</div><div class="sval">${e(String(v))}</div></div>`).join('');
+            const ne = document.getElementById('vmnotes'); if (c.notes) { ne.textContent = c.notes; ne.style.display = 'block' } else ne.style.display = 'none';
+            const fb = document.getElementById('vmfav'); fb.textContent = c.fav ? '♥ Favoriet' : '♡ Favoriet'; fb.style.color = c.fav ? 'var(--red)' : '';
+            document.getElementById('vmcmp').textContent = cmp.includes(id) ? '✓ In vergelijking' : '⚖ Vergelijken';
+            document.getElementById('vm').classList.add('open')
+        }
+        function closeVM() { document.getElementById('vm').classList.remove('open'); vid = null }
+        function editVM() { if (vid === null) return; closeVM(); openEdit(vid) }
+        function addCmpVM() { if (vid === null) return; togCmp(vid); closeVM() }
+        function delVM() { if (vid === null) return; if (!confirm('Auto verwijderen?')) return; cars = cars.filter(x => x.id !== vid); save(); closeVM(); render(); toast('Auto verwijderd') }
+
+        // COMPARE
+        function togCmp(id) {
+            if (cmp.includes(id)) { cmp = cmp.filter(x => x !== id) }
+            else { if (cmp.length >= 4) { toast('Maximaal 4 auto\'s'); return } cmp.push(id) }
+            upCmpBar(); render()
+        }
+        function upCmpBar() {
+            const bar = document.getElementById('cmpbar');
+            if (!cmp.length && fil !== 'cmp') { bar.classList.remove('show'); return }
+            bar.classList.add('show');
+            document.getElementById('cmpslots').innerHTML = cmp.map(id => {
+                const c = cars.find(x => x.id === id);
+                return c ? `<div class="cmp-slot"><span>${e(c.make)} ${e(c.model)}</span><button class="rx" onclick="togCmp(${id})">✕</button></div>` : ''
+            }).join('') + (cmp.length < 2 ? `<div class="cmp-slot" style="opacity:.4;border-style:dashed">Nog ${2 - cmp.length} selecteren…</div>` : '')
+        }
+        function clearCmp() { cmp = []; upCmpBar(); render(); if (fil === 'cmp') setChip(document.querySelector('[data-f="all"]'), 'all') }
+
+        function openCmpM() {
+            if (cmp.length < 2) { toast('Selecteer minimaal 2 auto\'s'); return }
+            // find best values
+            const sel = cmp.map(id => cars.find(x => x.id === id)).filter(Boolean);
+            const bestPk = Math.max(...sel.map(c => c.pk || 0));
+            const bestSpd = Math.min(...sel.filter(c => c.speed).map(c => c.speed));
+            const bestTop = Math.max(...sel.map(c => c.topspeed || 0));
+            document.getElementById('cmpcon').innerHTML = sel.map(c => `<div class="cmpc">
+    ${c.photos && c.photos.length ? `<img src="${c.photos[0]}" style="width:100%;height:110px;object-fit:cover;margin-bottom:1rem">` : ''}
+    <div class="cmph">${e(c.model)}</div>
+    <div class="cmps">${e(c.make)}${c.year ? ' — ' + c.year : ''}</div>
+    ${[['Vermogen', c.pk ? c.pk + ' pk' : null, c.pk === bestPk && bestPk > 0], ['0–100', c.speed ? c.speed + 's' : null, c.speed === bestSpd && bestSpd < 999], ['Topsnelheid', c.topspeed ? c.topspeed + ' km/u' : null, c.topspeed === bestTop && bestTop > 0], ['Brandstof', c.fuel, false], ['Aandrijving', c.drive, false], ['Kleur', c.color, false], ['Prijs', c.price ? '€' + Number(c.price).toLocaleString('nl-NL') : null, false], ['Beoordeling', c.rating ? '★'.repeat(c.rating) : null, false]].filter(([, v]) => v != null).map(([l, v, best]) => `<div class="cmprow"><span class="crll">${l}</span><span class="crvl ${best ? 'best' : ''}">${e(String(v))}</span></div>`).join('')}
+  </div>`).join('');
+            document.getElementById('cmpM').classList.add('open')
+        }
+        function closeCmpM() { document.getElementById('cmpM').classList.remove('open') }
+
+        // ADD/EDIT MODAL
+        function openAdd() { eid = null; pph = []; spi = 0; resetF(); document.getElementById('am-lbl').textContent = 'Nieuwe auto'; document.getElementById('am-ttl').textContent = 'Toevoegen'; document.getElementById('am').classList.add('open') }
+        function openEdit(id) {
+            const c = cars.find(x => x.id === id); if (!c) return;
+            eid = id; pph = (c.photos || []).map(p => ({ d: p })); spi = 0;
+            document.getElementById('fmake').value = c.make || ''; document.getElementById('fmodel').value = c.model || '';
+            document.getElementById('fyear').value = c.year || ''; document.getElementById('fpk').value = c.pk || '';
+            document.getElementById('fspeed').value = c.speed || ''; document.getElementById('ftop').value = c.topspeed || '';
+            document.getElementById('fcolor').value = c.color || ''; document.getElementById('ffuel').value = c.fuel || '';
+            document.getElementById('fprice').value = c.price || ''; document.getElementById('fdrive').value = c.drive || '';
+            document.getElementById('fnotes').value = c.notes || '';
+            refThumbs(); document.getElementById('am-lbl').textContent = 'Auto bewerken'; document.getElementById('am-ttl').textContent = 'Bewerken'; document.getElementById('am').classList.add('open')
+        }
+        function closeAM() { document.getElementById('am').classList.remove('open') }
+        function resetF() {
+            ['fmake', 'fmodel', 'fyear', 'fpk', 'fspeed', 'ftop', 'fcolor', 'fnotes', 'fprice'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('ffuel').value = ''; document.getElementById('fdrive').value = '';
+            document.getElementById('fphotos').value = ''; document.getElementById('trow').innerHTML = ''
+        }
+        function loadPh(e2) {
+            const fs = Array.from(e2.target.files); let done = 0;
+            fs.forEach(f => { const r = new FileReader(); r.onload = ev => { pph.push({ d: ev.target.result }); done++; if (done === fs.length) refThumbs() }; r.readAsDataURL(f) });
+            e2.target.value = ''
+        }
+        function refThumbs() { document.getElementById('trow').innerHTML = pph.map((p, i) => `<div class="twrap"><img src="${p.d}" class="timg ${i === spi ? 'sel' : ''}" onclick="spi=${i};refThumbs()" title="Hoofdfoto"/><button class="tdel" onclick="pph.splice(${i},1);if(spi>=${i}&&spi>0)spi--;refThumbs()">✕</button></div>`).join('') }
+        function saveAM() {
+            const mk = document.getElementById('fmake').value.trim(), mo = document.getElementById('fmodel').value.trim();
+            if (!mk || !mo) { toast('⚠ Merk en model zijn verplicht'); return }
+            const ro = [...pph]; if (ro.length > 1 && spi > 0) { const [s] = ro.splice(spi, 1); ro.unshift(s) }
+            const d = { make: mk, model: mo, year: parseInt(document.getElementById('fyear').value) || null, pk: parseInt(document.getElementById('fpk').value) || null, speed: parseFloat(document.getElementById('fspeed').value) || null, topspeed: parseInt(document.getElementById('ftop').value) || null, color: document.getElementById('fcolor').value.trim() || null, fuel: document.getElementById('ffuel').value || null, price: parseInt(document.getElementById('fprice').value) || null, drive: document.getElementById('fdrive').value || null, notes: document.getElementById('fnotes').value.trim() || null, photos: ro.map(p => p.d) };
+            if (eid !== null) { const i = cars.findIndex(x => x.id === eid); if (i > -1) cars[i] = { ...cars[i], ...d }; toast('✓ Auto bijgewerkt') }
+            else { d.id = Date.now(); d.fav = false; d.rating = 0; cars.push(d); toast('✓ Auto toegevoegd') }
+            save(); closeAM(); render()
+        }
+
+        function e(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML }
+        render()
+    </script>
+</body>
+
+</html>
