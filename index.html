@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AutoVault — Arda's Garage</title>
+    <title>Mijn Garage</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet" />
@@ -58,6 +58,190 @@
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(var(--accent2), var(--accent3))
         }
+
+        /* NAME SCREEN */
+        #nameScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0;
+            transition: opacity .5s;
+        }
+
+        #nameScreen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ns-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0, 102, 255, .12) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .ns-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(0, 229, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, .025) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform: perspective(600px) rotateX(20deg) scale(1.5);
+            transform-origin: center bottom;
+            opacity: .45;
+            pointer-events: none;
+        }
+
+        .ns-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            max-width: 480px;
+            width: 100%;
+            animation: fadeUp .6s .1s both;
+        }
+
+        .ns-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+        }
+
+        .ns-logo span { color: var(--accent); }
+
+        .ns-hex {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .65rem;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .ns-h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: .6rem;
+        }
+
+        .ns-h1 .grad {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .ns-sub {
+            font-size: .9rem;
+            color: var(--muted2);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .ns-box {
+            background: rgba(19, 19, 26, .9);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .ns-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+        }
+
+        .ns-box label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .62rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--muted);
+            display: block;
+            margin-bottom: .6rem;
+            text-align: left;
+        }
+
+        .ns-box input {
+            width: 100%;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: .85rem 1rem;
+            outline: none;
+            transition: border-color .2s;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+
+        .ns-box input:focus {
+            border-color: rgba(0, 229, 255, .5);
+            background: var(--surface);
+        }
+
+        .ns-box input::placeholder {
+            color: var(--muted);
+            font-weight: 400;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0;
+            font-size: .95rem;
+        }
+
+        .ns-btn {
+            width: 100%;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: .9rem 2rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+            transition: opacity .2s, transform .15s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ns-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+            transform: translateX(-100%);
+            transition: transform .4s;
+        }
+
+        .ns-btn:hover::after { transform: translateX(100%); }
+        .ns-btn:hover { opacity: .9; transform: scale(1.02); }
 
         /* NAV */
         nav {
@@ -1209,6 +1393,11 @@
             margin-bottom: .4rem
         }
 
+        .flbl .req {
+            color: var(--accent);
+            margin-left: 2px;
+        }
+
         .finp {
             width: 100%;
             background: var(--bg3);
@@ -1383,6 +1572,10 @@
             background: rgba(240, 240, 245, .9)
         }
 
+        body.light #nameScreen {
+            background: var(--bg)
+        }
+
         /* FOOTER */
         footer {
             padding: 2.5rem 4rem;
@@ -1534,19 +1727,37 @@
 
 <body>
 
-    <div id="cur"></div>
-    <div id="curR"></div>
+    <!-- NAME SCREEN -->
+    <div id="nameScreen">
+        <div class="ns-bg"></div>
+        <div class="ns-grid"></div>
+        <div class="ns-inner">
+            <div class="ns-logo">
+                <div class="ns-hex">MG</div>
+                Mijn<span>Garage</span>
+            </div>
+            <div class="ns-h1">Welkom bij<br><span class="grad">Jouw Garage</span></div>
+            <p class="ns-sub" style="margin-top:.8rem;margin-bottom:2rem">Vul je naam in om je persoonlijke collectie te starten.</p>
+            <div class="ns-box">
+                <label for="nameInput">Jouw naam</label>
+                <input id="nameInput" type="text" placeholder="bijv. Arda" autocomplete="off" maxlength="32"
+                    onkeydown="if(event.key==='Enter')saveName()" />
+                <button class="ns-btn" onclick="saveName()">Garage openen →</button>
+            </div>
+        </div>
+    </div>
 
     <!-- NAV -->
     <nav>
         <a class="nav-logo" href="#">
-            <div class="logo-hex">AV</div>
-            Auto<span>Vault</span>
+            <div class="logo-hex" id="navHex">MG</div>
+            <span id="navName">Mijn</span><span style="color:var(--accent)">Garage</span>
         </a>
         <div class="nav-links">
             <a href="#garage" class="nav-a">Garage</a>
             <a href="#garage" class="nav-a"
                 onclick="setChip(null,'favs');setTimeout(()=>document.getElementById('garage').scrollIntoView({behavior:'smooth'}),10)">Favorieten</a>
+            <button class="nav-a" style="background:none;border:1px solid transparent;cursor:pointer" onclick="changeName()" title="Naam wijzigen">✏ Naam</button>
         </div>
         <div class="nav-r">
             <button class="icon-btn" id="tbtn" title="Thema wisselen" onclick="toggleTheme()">☾</button>
@@ -1562,7 +1773,7 @@
         <div class="hero-inner">
             <div>
                 <div class="hero-eyebrow">Persoonlijke collectie</div>
-                <h1 class="hero-h1">Arda's<br /><span class="grad">Garage</span></h1>
+                <h1 class="hero-h1"><span id="heroName">Jouw</span><br /><span class="grad">Garage</span></h1>
                 <p class="hero-desc">Jouw ultieme digitale showroom. Sla auto's op, vergelijk specs, beoordeel
                     favorieten — volledig offline en privé.</p>
                 <div class="hero-btns">
@@ -1597,7 +1808,7 @@
     <!-- GARAGE -->
     <section class="section" id="garage">
         <div class="sec-eye">Collectie</div>
-        <h2 class="sec-ttl">Mijn Garage</h2>
+        <h2 class="sec-ttl" id="garageTtl">Mijn Garage</h2>
 
         <div class="toolbar">
             <div class="search-w">
@@ -1632,7 +1843,7 @@
     <footer>
         <div class="f-logo">Auto<span>Vault</span></div>
         <div class="f-credit">
-            <div class="f-by">Made by <b>Arda</b></div>
+            <div class="f-by">Made by <b id="footerName">jou</b></div>
             <a class="f-lnk" href="https://arda1gul.github.io/" target="_blank" rel="noopener">arda1gul.github.io</a>
         </div>
     </footer>
@@ -1684,9 +1895,9 @@
                 <div class="mmake" id="am-lbl">Nieuwe auto</div>
                 <div class="mmodel" style="font-size:1.5rem;margin-bottom:1.5rem" id="am-ttl">Toevoegen</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-                    <div class="fg"><label class="flbl">Merk *</label><input id="fmake" class="finp"
+                    <div class="fg"><label class="flbl">Merk <span class="req">*</span></label><input id="fmake" class="finp"
                             placeholder="bijv. Porsche" /></div>
-                    <div class="fg"><label class="flbl">Model *</label><input id="fmodel" class="finp"
+                    <div class="fg"><label class="flbl">Model <span class="req">*</span></label><input id="fmodel" class="finp"
                             placeholder="bijv. 911 GT3 RS" /></div>
                     <div class="fg"><label class="flbl">Bouwjaar</label><input id="fyear" class="finp" type="number"
                             placeholder="2024" min="1900" max="2099" /></div>
@@ -1727,6 +1938,9 @@
                 </div>
                 <div class="fg"><label class="flbl">Notities</label><textarea id="fnotes" class="finp" rows="3"
                         placeholder="Persoonlijke notities…"></textarea></div>
+                <div style="font-size:.72rem;color:var(--muted);margin-bottom:1rem;font-family:'Rajdhani',sans-serif;letter-spacing:1px">
+                    <span style="color:var(--accent)">*</span> Verplichte velden — alle andere zijn optioneel
+                </div>
                 <div style="display:flex;gap:.8rem;margin-top:.5rem;flex-wrap:wrap">
                     <button class="btn-p" onclick="saveAM()">Opslaan</button>
                     <button class="btn-g" onclick="closeAM()">Annuleren</button>
@@ -1751,9 +1965,52 @@
         let cars = JSON.parse(localStorage.getItem('av2_cars') || '[]');
         let fil = 'all', vm_mode = 'g', eid = null, vid = null, pph = [], spi = 0, cmp = [];
 
-        function save() { localStorage.setItem('av2_cars', JSON.stringify(cars)) }
+        function save() { localStorage.getItem; localStorage.setItem('av2_cars', JSON.stringify(cars)) }
 
-        // THEME
+        // ─── NAME ────────────────────────────────────────────────────────────
+        let userName = localStorage.getItem('av2_name') || '';
+
+        function applyName(name) {
+            const initials = name.trim().slice(0, 2).toUpperCase() || 'MG';
+            document.getElementById('navHex').textContent = initials;
+            document.getElementById('navName').textContent = name.trim() + "'s ";
+            document.getElementById('heroName').textContent = name.trim() + "'s";
+            document.getElementById('garageTtl').textContent = name.trim() + "'s Garage";
+            document.getElementById('footerName').textContent = name.trim();
+            document.title = name.trim() + "'s Garage";
+        }
+
+        function saveName() {
+            const v = document.getElementById('nameInput').value.trim();
+            if (!v) { document.getElementById('nameInput').style.borderColor = 'var(--red)'; setTimeout(() => document.getElementById('nameInput').style.borderColor = '', 1200); return; }
+            userName = v;
+            localStorage.setItem('av2_name', v);
+            applyName(v);
+            const ns = document.getElementById('nameScreen');
+            ns.classList.add('hide');
+            setTimeout(() => ns.style.display = 'none', 500);
+        }
+
+        function changeName() {
+            document.getElementById('nameInput').value = userName;
+            const ns = document.getElementById('nameScreen');
+            ns.style.display = 'flex';
+            ns.style.opacity = '1';
+            ns.classList.remove('hide');
+            setTimeout(() => document.getElementById('nameInput').focus(), 100);
+        }
+
+        // Boot: if name already saved, skip name screen
+        if (userName) {
+            applyName(userName);
+            const ns = document.getElementById('nameScreen');
+            ns.style.display = 'none';
+        } else {
+            // Focus input after a beat
+            setTimeout(() => document.getElementById('nameInput').focus(), 300);
+        }
+
+        // ─── THEME ───────────────────────────────────────────────────────────
         let lt = localStorage.getItem('av2_lt') === '1';
         if (lt) { document.body.classList.add('light'); document.getElementById('tbtn').textContent = '☀' }
         function toggleTheme() { lt = !lt; document.body.classList.toggle('light', lt); document.getElementById('tbtn').textContent = lt ? '☀' : '☾'; localStorage.setItem('av2_lt', lt ? '1' : '0') }
@@ -1896,7 +2153,6 @@
 
         function openCmpM() {
             if (cmp.length < 2) { toast('Selecteer minimaal 2 auto\'s'); return }
-            // find best values
             const sel = cmp.map(id => cars.find(x => x.id === id)).filter(Boolean);
             const bestPk = Math.max(...sel.map(c => c.pk || 0));
             const bestSpd = Math.min(...sel.filter(c => c.speed).map(c => c.speed));
@@ -1940,7 +2196,19 @@
             const mk = document.getElementById('fmake').value.trim(), mo = document.getElementById('fmodel').value.trim();
             if (!mk || !mo) { toast('⚠ Merk en model zijn verplicht'); return }
             const ro = [...pph]; if (ro.length > 1 && spi > 0) { const [s] = ro.splice(spi, 1); ro.unshift(s) }
-            const d = { make: mk, model: mo, year: parseInt(document.getElementById('fyear').value) || null, pk: parseInt(document.getElementById('fpk').value) || null, speed: parseFloat(document.getElementById('fspeed').value) || null, topspeed: parseInt(document.getElementById('ftop').value) || null, color: document.getElementById('fcolor').value.trim() || null, fuel: document.getElementById('ffuel').value || null, price: parseInt(document.getElementById('fprice').value) || null, drive: document.getElementById('fdrive').value || null, notes: document.getElementById('fnotes').value.trim() || null, photos: ro.map(p => p.d) };
+            const d = {
+                make: mk, model: mo,
+                year: parseInt(document.getElementById('fyear').value) || null,
+                pk: parseInt(document.getElementById('fpk').value) || null,
+                speed: parseFloat(document.getElementById('fspeed').value) || null,
+                topspeed: parseInt(document.getElementById('ftop').value) || null,
+                color: document.getElementById('fcolor').value.trim() || null,
+                fuel: document.getElementById('ffuel').value || null,
+                price: parseInt(document.getElementById('fprice').value) || null,
+                drive: document.getElementById('fdrive').value || null,
+                notes: document.getElementById('fnotes').value.trim() || null,
+                photos: ro.map(p => p.d)
+            };
             if (eid !== null) { const i = cars.findIndex(x => x.id === eid); if (i > -1) cars[i] = { ...cars[i], ...d }; toast('✓ Auto bijgewerkt') }
             else { d.id = Date.now(); d.fav = false; d.rating = 0; cars.push(d); toast('✓ Auto toegevoegd') }
             save(); closeAM(); render()
